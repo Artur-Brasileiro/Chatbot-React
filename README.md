@@ -1,53 +1,70 @@
-# AI Chatbot Project Setup Guide
+# Chatbot com React e Gemini
 
-Please follow these steps to run your Chabot project without any errors:
+O assistente virtual de uma cafeteria fictícia, a *Aroma Beans Coffee*. Ele responde em
+português sobre o cardápio, os horários e o endereço, usando a IA do Google (Gemini).
+E tem um truque a mais: **ele muda as cores do site quando você pede**, por exemplo
+"deixa o fundo azul-escuro e o texto branco" ou "volta as cores originais".
 
-## Get Your free API Key
+**Ver no ar:** [artur-brasileiro.github.io/Chatbot-React](https://artur-brasileiro.github.io/Chatbot-React/)
 
-1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey).
-2. Navigate to the API key section and create a new API key. It's free!
+## Como funciona
 
-Your API key will look something like this: AIzaSyAtpnKGX13bTgmx0l_gQeatYvdWvY_wOTQ
+- **O que o robô sabe:** o arquivo `src/companyInfo.js` é um texto com tudo sobre a
+  cafeteria. Ele vai escondido no começo de cada conversa, como uma "ficha" que a IA lê
+  antes de responder.
+- **Mudar as cores:** a mesma ficha ensina a IA a responder com um comando
+  (`{"action": "change_color", ...}`) quando alguém pede outra cor. O site reconhece esse
+  comando, troca as cores do fundo, do texto ou da seção "sobre" e responde "Pronto! As
+  cores foram alteradas." Pedir para resetar volta tudo ao original.
+- **A conversa:** o histórico vai inteiro a cada pergunta, então o robô lembra do que foi
+  dito antes. Ao recarregar a página, a conversa recomeça.
 
-## Insert Your API Key
+## Como rodar
 
-1. Open your project folder in VS Code.
-2. Locate the `.env` file in your project.
-3. Find the `VITE_API_URL` variable and replace `YOUR-API-KEY-HERE` with your actual API key.
+Precisa do [Node.js](https://nodejs.org/) instalado.
 
-## Save and Test
+1. Crie uma chave gratuita no [Google AI Studio](https://aistudio.google.com/app/apikey).
+2. Copie o arquivo `.env.example` para `.env` e troque `SUA-CHAVE-AQUI` pela sua chave e
+   `NOME-DO-MODELO` por um modelo Gemini disponível (a lista está no AI Studio).
+3. No terminal, dentro da pasta do projeto:
 
-1. Save the `.env` file after adding your API key.
-2. Open the VS Code terminal by pressing `Ctrl + J` and run the following commands:
-   `npm install` This command will install the necessary dependencies.
-   `npm run dev` This command will start the local development server.
-
-Click on the `localhost` link that appears in the terminal to open the project in your browser.
-
-## Customization Tips
-
-I've added dummy data for testing in `src/components/companyInfo.js`. You can replace it with your own data if you'd like. But if you want the chatbot to work and respond to all your queries without any data input, here's what to do:
-
-Open the `src/App.jsx` and `src/components/ChatForm.jsx` files and make the following updates:
-
-```javascript
-// Line 10 (App.jsx)
-const [chatHistory, setChatHistory] = useState([]);
-
-// Line 40 (ChatForm.jsx)
-generateBotResponse([...chatHistory, { role: "user", text: userMessage }]);
+```bash
+npm install
+npm run dev
 ```
 
-## Important Information
+4. Abra o endereço `localhost` que aparece no terminal.
 
-This chatbot uses the Gemini beta model, gemini-1.5-flash, which allows more free requests within a shorter timeframe. If you need greater reliability, you can switch to the stable model, gemini-1.5-pro. While the free version of this model has stricter request limits, upgrading to a paid plan will remove these restrictions.
+> [!IMPORTANT]
+> O `.env` fica só no seu computador: ele está no `.gitignore` e não vai para o GitHub.
+> Num site publicado, qualquer chave usada pelo navegador fica visível para quem abrir o
+> código da página. Para um site de verdade, a chamada à IA deve passar por um servidor
+> seu, que guarda a chave.
 
-To switch to the gemini-1.5-pro stable model, update the VITE_API_URL in the `.env` file as follows:
-VITE_API_URL = https://generativelanguage.googleapis.com/v1/models/gemini-1.5-pro:generateContent?key=YOUR-API-KEY-HERE
+Para publicar no GitHub Pages: `npm run deploy` (gera a versão final e envia para a branch
+`gh-pages`).
 
-If you still get an error or get stuck, feel free to message me on Buy Me a Coffee.
-https://buymeacoffee.com/codingnepal
+## Estrutura
 
----
+```
+Chatbot-React/
+├── src/
+│   ├── App.jsx                 # a página, a conversa e a troca de cores
+│   ├── companyInfo.js          # a "ficha" da cafeteria e as regras dos comandos de cor
+│   ├── components/
+│   │   ├── ChatForm.jsx        # o campo de mensagem
+│   │   ├── ChatMessage.jsx     # cada balão da conversa
+│   │   └── ChatbotIcon.jsx     # o ícone do robô
+│   ├── img/img.png             # o logo da cafeteria
+│   └── index.css
+├── .env.example                # modelo do arquivo da chave
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
-Happy coding!
+## Créditos
+
+Feito a partir do tutorial de chatbot com React e Gemini do
+[CodingNepal](https://www.codingnepalweb.com/). Aqui ele ganhou a cafeteria em português e
+os comandos de troca de cor.
